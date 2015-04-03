@@ -25,7 +25,9 @@ You'll also need to open the environment files in the `group_vars/` directory an
 
 Install the [Landrush](https://github.com/phinze/landrush) Vagrant plugin:
 
-> vagrant plugin install landrush
+```
+vagrant plugin install landrush
+```
 
 Landrush spins up a small DNS server that allows us to use wildcard subdomains, a requirement for subdomain multisite installs.
 
