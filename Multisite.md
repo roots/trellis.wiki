@@ -16,9 +16,9 @@ define('BLOG_ID_CURRENT_SITE', 1);
 You'll also need to open the environment files in the `group_vars/` directory and update the multisite settings:
 
 ```yaml
-    multisite:
-      enabled: true
-      subdomain: false   # Set to true if you're using a subdomain multisite install
+multisite:
+  enabled: true
+  subdomain: false   # Set to true if you're using a subdomain multisite install
 ```
 
 And set the `domain_current_site` variable under `env`:
