@@ -21,6 +21,13 @@ You'll also need to open the environment files in the `group_vars/` directory an
       subdomain: false   # Set to true if you're using a subdomain multisite install
 ```
 
+And set the `domain_current_site` variable under `env`:
+
+```yaml
+env:
+  domain_current_site: example.com
+```
+
 ## Subdomain installs and hosts
 
 Install the [Landrush](https://github.com/phinze/landrush) Vagrant plugin:
