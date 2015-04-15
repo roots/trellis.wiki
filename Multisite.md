@@ -41,7 +41,7 @@ Landrush spins up a small DNS server that allows us to use wildcard subdomains, 
 Make the following changes to your `Vagrantfile`:
 
 ```diff
-PRIVATE_IP = '192.168.50.5'
++ PRIVATE_IP = '192.168.50.5'
 ```
 
 ```diff
