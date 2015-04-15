@@ -41,22 +41,22 @@ Landrush spins up a small DNS server that allows us to use wildcard subdomains, 
 Make the following changes to your `Vagrantfile`:
 
 ```diff
+PRIVATE_IP = '192.168.50.5'
+```
+
+```diff
 -  config.vm.network :private_network, ip: '192.168.50.5'
 +  config.vm.network :private_network, ip: PRIVATE_IP
 ```
 
 ```diff
 -  if Vagrant.has_plugin? 'vagrant-hostsupdater'
--    host_aliases = other_sites.flat_map { |(_name, site)| site['site_hosts'] }
--    config.hostsupdater.aliases = host_aliases - [config.vm.hostname]
+-    config.hostsupdater.aliases = aliases
 +  if Vagrant.has_plugin? 'landrush'
 +    config.landrush.enabled = true
 +    config.landrush.tld = config.vm.hostname
 +
-+    host_aliases = other_sites.flat_map { |site| site['site_hosts'] }
-+    host_aliases = (host_aliases - [config.vm.hostname]).reject { |hostname| hostname.starts_with? '*' }
-+
-+    host_aliases.each do |hostname|
++    aliases.each do |hostname|
 +      config.landrush.host hostname, PRIVATE_IP
 +    end
    else
