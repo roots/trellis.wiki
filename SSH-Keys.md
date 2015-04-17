@@ -1,4 +1,4 @@
-There's two main user accounts on a bedrock-ansible provisioned server: `root` and `web` (the default user for the `web_user` variable).
+There are two main user accounts on a bedrock-ansible provisioned server: `root` and `web` (the default user for the `web_user` variable).
 
 * `root` => `server.yml` playbook (used to initially provision server)
 * `web` => `deploy.yml` (used to deploy sites)
@@ -27,17 +27,10 @@ github_ssh_keys:
   - username: retlehs
     authorized:
       - "{{ web_user }}"
-```
-
-`authorized` is an array so you could add those keys to other user accounts as well:
-
-```yaml
-github_ssh_keys:
-  - username: my_github_username
-    authorized:
-      - "{{ web_user }}"
       - another_user
 ```
+
+`authorized` is an array so you could add those keys to other user accounts as well.
 
 You can customize the SSH keys per environment by adding them to a specific `group_vars` environment file.
 
