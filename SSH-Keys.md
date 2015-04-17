@@ -29,7 +29,15 @@ github_ssh_keys:
       - "{{ web_user }}"
 ```
 
-`authorized` is an array so you could add those keys to other user accounts as well.
+`authorized` is an array so you could add those keys to other user accounts as well:
+
+```yaml
+github_ssh_keys:
+  - username: my_github_username
+    authorized:
+      - "{{ web_user }}"
+      - another_user
+```
 
 You can customize the SSH keys per environment by adding them to a specific `group_vars` environment file.
 
