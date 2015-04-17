@@ -12,10 +12,9 @@ SSH access to the `root` user is allowed on fresh server installs. The `secure-r
 ## Usage
 
 1. Configure variables (see Configuration)
-2. Ensure server is created (but not provisioned with `server.yml`)
-3. Run `secure-root.yml` playbook (`ansible-playbook -i hosts/ENVIRONMENT secure-root.yml`)
-4. Update `server.yml` settings (see below)
-5. Run `server.yml` playbook with `--ask-sudo-pass` option
+2. Run `secure-root.yml` playbook (`ansible-playbook -i hosts/ENVIRONMENT secure-root.yml`)
+3. Update `server.yml` settings (see below)
+4. Run `server.yml` playbook with `--ask-sudo-pass` option
 
 By default `server.yml` has its `remote_user` set to `root`. Make the following changes:
 
