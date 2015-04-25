@@ -34,3 +34,25 @@ github_ssh_keys:
 
 You can customize the SSH keys per environment by adding them to a specific `group_vars` environment file.
 
+## FAQ
+
+**Q. How does `root` connect to remote (e.g., to run `server.yml` playbook)?**
+A. 'root' uses pub key you added when initially spinning up DO droplet
+
+**Q. How does `web` user connect to remote (e.g., to run `deploy.yml` playbook)?**
+A. 'web' user uses pub key added to remote for `web` user.
+
+**Q. Wait, how was a pub key added to remote for 'web' user?**
+A. If you defined the `github_ssh_key`s dictionary, the `server.yml` playbook used that info to retrieve the public key from GitHub and load it on your remote for `web` to use.
+
+**Q. Why not just have bedrock-ansible copy up my pub key instead going to GitHub to get it?**
+A. It's a mere convenience, but also, what if you want to add a pub key for 'randomguy' user so he can deploy too, but you don't have that key on your local machine? Just add randomguy's GitHub username to the `github_ssh_keys` list and bedrock-ansible will get it for you (courtesy of the exceptionally intelligent @austinpray here).
+
+**Q. Err... but if I don't have my pub key on GitHub and don't want to add it... how do I get a pub key on remote server for `web` user to use?**
+A. Manually load up your pub key on the remote for `web` user (e.g., after running `server.yml`. Lots of searchable info out there on how.
+
+**Q. How does my remote server make the connection to a private repo (GitHub or other) to clone/install?**
+A. `github_ssh_keys` actually doesn't have anything to do with this. You should have SSH Forwarding set up, which allows the remote server to use your local machine's credentials to connect to the private repo.
+
+**Q. So, what's with the name `github_ssh_keys` again?**
+A. It's not that you use these keys to connect to a GitHub repo (`deploy.yml` will use ssh forwarding to connect to private repo). Rather, bedrock-ansible will conveniently fetch any pub ssh keys from GitHub that you specify, then load them on the server for users to use (like for `web` user).
