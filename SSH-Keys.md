@@ -34,6 +34,8 @@ github_ssh_keys:
 
 You can customize the SSH keys per environment by adding them to a specific `group_vars` environment file.
 
+Now that your SSH keys are added on the `web_user` account, SSH forwarding enables your server to connect to your private Git repositories without having to mess around with either auth tokens or generating private keys for the `web_user`. See https://developer.github.com/guides/using-ssh-agent-forwarding/ for more details how to make sure this is working correctly on your machine.
+
 ## FAQ
 
 **Q. How does `root` connect to remote (e.g., to run `server.yml` playbook)?**
