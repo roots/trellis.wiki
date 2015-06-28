@@ -12,7 +12,7 @@ When you run `vagrant up`, the Vagrantfile will detect Windows and run the `wind
 ## Running Ansible Commands
 With Ansible installed on your Vagrant VM, you must run Ansible commands on the VM, not on the Windows host.
 
-**Development server.** The Ansible commands for the development machine are run for you automatically by the Vagrantfile.
+**Development server.** The Ansible commands for the development machine are run for you automatically when you run `vagrant up`.
 
 **Remote servers (staging/production).** To run the `ansible-playbook` commands to provision remote servers, you'll need to SSH in to the VM, `cd` to the directory with your bedrock-ansible files, then run the [setup](https://github.com/roots/bedrock-ansible#remote-server-setup-stagingproduction) and [deployment](https://github.com/roots/bedrock-ansible#deploying-to-remote-servers) commands.
 
