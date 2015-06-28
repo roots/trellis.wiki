@@ -5,7 +5,9 @@ From the Ansible docs:
 > Currently Ansible can be run from any machine with Python 2.6 installed (Windows isn’t supported for the control machine).
 This includes Red Hat, Debian, CentOS, OS X, any of the BSDs, and so on.
 
-If your host machine is running Windows, the workaround is to run Ansible *on the VM* (since it's running Ubuntu) and not locally. You do not need to install Ansible manually. When you run `vagrant up`, the Vagrantfile will detect Windows and run the `windows.sh` script. The script installs Ansible and the external Ansible roles/packages on the VM (so you can also skip manually running the `ansible-galaxy install` command).
+If your host machine is running Windows, the workaround is to run Ansible *on the VM* (since it's running Ubuntu) and not locally. You do not need to install Ansible manually.
+
+When you run `vagrant up`, the Vagrantfile will detect Windows and run the `windows.sh` script. The script installs Ansible and the external Ansible roles/packages on the VM (so you can also skip manually running the `ansible-galaxy install` command).
 
 ## Running Ansible Commands
 With Ansible installed on your Vagrant VM, you must run Ansible commands on the VM, not on the Windows host.
