@@ -56,8 +56,8 @@ Make the following changes to your `Vagrantfile`:
 +    config.landrush.enabled = true
 +    config.landrush.tld = config.vm.hostname
 +
-+    aliases.each do |hostname|
-+      config.landrush.host hostname, PRIVATE_IP
++    aliases.each do |host|
++      config.landrush.host host, PRIVATE_IP
 +    end
    else
 -    puts 'vagrant-hostsupdater missing, please install the plugin:'
