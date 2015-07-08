@@ -66,3 +66,14 @@ Make the following changes to your `Vagrantfile`:
 +    puts 'vagrant plugin install landrush'
    end
 ```
+
+### Debugging Landrush
+
+If something goes wrong with Landrush such as not being able to resolve a
+website from the guest:
+
+```
+vagrant landrush list
+```
+
+And remove any extraneous entries and try again.
