@@ -1,4 +1,4 @@
-There are two main user accounts on a bedrock-ansible provisioned server: `root` and `web` (the default user for the `web_user` variable).
+There are two main user accounts on a Trellis provisioned server: `root` and `web` (the default user for the `web_user` variable).
 
 * `root` => `server.yml` playbook (used to initially provision server)
 * `web` => `deploy.yml` (used to deploy sites)
@@ -46,7 +46,7 @@ users:
     keys:
       - https://github.com/swalkinshaw.keys
 ```
-The example above also demonstrates the option of creating additional users. In this case, it creates the user named `admin`, who is primarily in the `sudo` group, but also in `some_other_group`. You can give this user a password (e.g., for `sudo` operations) by adding an entry to `sudoer_passwords` (see the [Security wiki](https://github.com/roots/bedrock-ansible/wiki/Security#configuration) for how to create these passwords). 
+The example above also demonstrates the option of creating additional users. In this case, it creates the user named `admin`, who is primarily in the `sudo` group, but also in `some_other_group`. You can give this user a password (e.g., for `sudo` operations) by adding an entry to `sudoer_passwords` (see the [Security wiki](https://github.com/roots/trellis/wiki/Security#configuration) for how to create these passwords). 
 
 If needed, you may redefine the `users` in any given `group_vars` environment file, overriding the `users` list in `group_vars/all`.
 
