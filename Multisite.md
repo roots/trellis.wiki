@@ -1,6 +1,8 @@
 # Multisite
 
-bedrock-ansible assumes your WordPress configuration already has multisite set up. If not, ensure the following values are placed somewhere in `wp-config.php` (or `config/application.php` if you're using [Bedrock](https://roots.io/bedrock/)) *before running the `wordpress-sites` role*:
+(If you are encountering trouble with multisite, you may want to monitor [#266](https://github.com/roots/trellis/issues/266).)
+
+Trellis assumes your WordPress configuration already has multisite set up. If not, ensure the following values are placed somewhere in `wp-config.php` (or `config/application.php` if you're using [Bedrock](https://roots.io/bedrock/)) *before running the `wordpress-sites` role*:
 
 ```php
 /* Multisite */
