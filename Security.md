@@ -6,9 +6,18 @@ The `sshd` role heightens your server's security by providing better SSH default
 
 * Set `sshd_permit_root_login: "no"` in `group_vars/all`
 * Set a password for the `admin` user (see below)
+* Run the `server.yml` playbook (see note about `--ask-become-pass` in "Admin User" section below)
+
+You may toggle `sshd_permit_root_login` between `"yes"` or `"no"` on a server that is already provisioned.
 
 ## Admin User
-When you set `sshd_permit_root_login: "no"` and run the `server.yml` playbook, it will connect as `root` a final time while disabling `root` access. On subsequent runs, `server.yml` will connect as the `admin_user` defined in `group_vars/all` (default `admin`). See the [SSH Keys wiki](https://github.com/roots/trellis/wiki/SSH-Keys) for more information about Trellis SSH users.
+When you set `sshd_permit_root_login: "no"` and run the `server.yml` playbook, it will connect as `root` one final time and disable `root` login. On subsequent runs, `server.yml` will connect as the `admin_user` defined in `group_vars/all` (default `admin`). 
+
+With `root` login disabled, the `admin_user` will need to run commands using `sudo` with a password, so you will need to add the option [`--ask-become-pass`](http://docs.ansible.com/ansible/become.html#new-ansible-variables) when running `server.yml`. 
+```
+ansible-playbook -i hosts/production server.yml --ask-become-pass
+```
+This prompts you to enter the sudoer password described in the "Admin User Sudoer Password" section below. See the [SSH Keys wiki](https://github.com/roots/trellis/wiki/SSH-Keys) for more information about Trellis SSH users.
 
 ## Admin User Sudoer Password
 While `server.yml` provisions your server as the `admin_user`, it will perform some operations using `sudo` with a password. You will need to set the sudoer password for `admin` in the list of `sudoer_passwords` defined in `vars/sudoer_passwords.yml`. Here is an example:
