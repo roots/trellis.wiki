@@ -1,49 +1,17 @@
 # Security
 
-## Locking down root
+## Locking Down Root
 
-SSH access to the `root` user is allowed on fresh server installs. The `secure-root.yml` playbook does a few things to lock the server down:
+The `sshd` role heightens your server's security by providing better SSH defaults, disabling password authentication for SSH access, and optionally disabling SSH `root` login. To disable `root` login:
 
-* Creates users with `sudo` privileges
-* Disable SSH `root` login
-* Disable password authentication for SSH access
-* Set better SSH defaults
+* Set `sshd_permit_root_login: "no"` in `group_vars/all`
+* Set a password for the `admin` user (see below)
 
-## Usage
+## Admin User
+When you set `sshd_permit_root_login: "no"` and run the `server.yml` playbook, it will connect as `root` a final time while disabling `root` access. On subsequent runs, `server.yml` will connect as the `admin_user` defined in `group_vars/all` (default `admin`). See the [SSH Keys wiki](https://github.com/roots/trellis/wiki/SSH-Keys) for more information about Trellis SSH users.
 
-1. Configure variables (see Configuration)
-2. Run `secure-root.yml` playbook (`ansible-playbook -i hosts/ENVIRONMENT secure-root.yml`)
-3. Update `server.yml` settings (see below)
-4. Run `server.yml` playbook with `--ask-sudo-pass` option
-
-By default `server.yml` has its `remote_user` set to `root`. Make the following changes:
-
-```diff
-- remote_user: root
-+ remote_user: admin
-+ sudo: True
-```
-
-### Configuration
-
-* `sudoers` (in `group_vars/all`) - contains a list of dictionaries of users to create
-* `sudoer_passwords` (in `vars/sudoer_passwords`) -  dictionary of user => password pairs used when creating users with sudo privileges
-
-Here's an example list of `sudoers`:
-
-```yaml
-sudoers:
-  - user: admin
-    groups:
-      - sudo
-  - user: another_user
-    groups:
-      - sudo
-```
-
-`user` is the key to be used when creating the user and `groups` is an array used to determine the groups the user belongs to. The first item in the array will be used when setting the user's primary group.
-
-Here's an example list of `sudoer_passwords`:
+## Admin User Sudoer Password
+While `server.yml` provisions your server as the `admin_user`, it will perform some operations using `sudo` with a password. You will need to set the sudoer password for `admin` in the list of `sudoer_passwords` defined in `vars/sudoer_passwords.yml`. Here is an example:
 
 ```yaml
 sudoer_passwords:
