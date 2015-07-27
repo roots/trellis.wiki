@@ -1,19 +1,61 @@
-There are two main user accounts on a Trellis provisioned server: `root` and `web` (the default user for the `web_user` variable).
+Each Trellis playbook uses a specific SSH user to connect to your remote machines (or guest VM).
 
-* `root` => `server.yml` playbook (used to initially provision server)
-* `web` => `deploy.yml` (used to deploy sites)
+|                  | Default User      | User Variable  | Task                     |
+| ----------------:|:-----------------:|:--------------:|:------------------------ |
+| **`dev.yml`**    | `vagrant`         |       -        | create development VMs   |
+| **`server.yml`** | `root` or `admin` | `admin_user`   | provision remote servers |
+| **`deploy.yml`** | `web`             | `web_user`     | deploy WordPress sites   |
 
-## `root`
+This wiki reviews how to configure SSH users for the `server.yml` and `deploy.yml` playbooks.
 
-We assume that when you first create your server you've already added your SSH key to the `root` account. Digital Ocean will add this for you when you create a droplet if you use them.
+If you will be the only person provisioning and deploying, and your SSH public key is available at `~/.ssh/id_rsa.pub`, you will probably not need to modify the Trellis defaults for `users`.
 
-If you don't want to use an SSH key, you can just run `ansible-playbook` with the `--ask-pass` option. But you'll need to do this every time you run the `server.yml` playbook.
+## The `users` Dictionary
+While provisioning, `server.yml` will create the `users` defined in `group_vars/all`, assigning their `groups` and public SSH `keys`. The example below defines a single user.
 
-## `web`
+```yaml
+users:
+  - name: username
+    groups:
+      - primary_group
+      - other_group
+    keys:
+      - "{{ lookup('file', '/path/to/local/file') }}"
+      - https://github.com/username.keys
+```
+Specify the user's primary group first in the list in the list of `groups`. List `keys` for anyone who will need to make an SSH connection as that user. `server.yml` can `lookup` keys in local files or retrieve them from remote host URLs. Here's an example of my public keys I have hosted on GitHub: https://github.com/swalkinshaw.keys
 
-The `web_user` is defined in the list of `users` in `group_vars/all`: 
+If needed, you may redefine the `users` in any given `group_vars` environment file, overriding the `users` list in `group_vars/all`.
+
+## `server.yml`: `root` or `admin`
+We assume that when you first create your server you've already added your SSH key to the `root` account. Digital Ocean will add this for you when you create a droplet. If you don't want to use an SSH key, you will need to add the `--ask-pass` option each time you run the `server.yml` playbook.
+
+`server.yml` will try to connect to your server as `root`. If the connection fails, `server.yml` will try to connect as the `admin_user` defined in `group_vars/all` (default `admin`). If `root` login will be disabled on your server, it is critical for the `admin_user` to be defined in your list of `users`, with `sudo` first in this user's list of groups (see the [Security wiki](https://github.com/roots/trellis/wiki/Security)). The default definition for the `admin_user` is shown below.
+
+```yaml
+users:
+  - name: "{{ admin_user }}"
+    groups:
+      - sudo
+    keys:
+      - "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
+      # - https://github.com/username.keys
+
+admin_user: admin
+```
+
+**Notes**
+* You may enable colleagues to run `server.yml` by adding their public SSH `keys` to the `admin_user`.
+* If your hosting provider disables root but provides a default user such as `ubuntu`, specify `admin_user: ubuntu`.
+* If you are trying to override the dynamic selection of `root` or `admin_user`, preferring to manually specify the Ansible remote user, review notes in the section [remote user variable precedence](https://github.com/roots/trellis/pull/274#issuecomment-121455761).
+
+## `deploy.yml`: `web`
+
+The `deploy.yml` playbook deploys your site while connecting as the `web_user` (default `web`) because this user owns files in the web root, the deploy destination. The `web_group` must come first in the list of groups for the web_user. The default definition for the `web_user` is shown below.
+
 ```yaml
 web_user: web
+web_group: www-data
 ⋮
 users:
   - name: "{{ web_user }}"
@@ -23,13 +65,12 @@ users:
       - "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
       # - https://github.com/username.keys
 ```
-Be sure the `web_user` is always included in the list of `users` and has `"{{ web_group }}"` as its first value for `groups` (needed for nginx and php configs). You may add more users to the list, and each user may have multiple values for `groups` and `keys`. The first value under `groups` will be the user's primary group. 
 
-Use the `keys` list to specify public SSH keys to load on the server per user. You may list local paths to key files, but ideally you would list urls where the keys may be found. The default will attempt to load a local key from `~/.ssh/id_rsa.pub` for `web_user`.
+You may enable colleagues to run `deploy.yml` by adding their public SSH `keys` to the `web_user`. See the example below.
 
-The `deploy.yml` playbook connects to the remote server as `web_user`, so be sure that the `web_user` has been assigned the public SSH keys belonging to anyone who will be deploying. Here's an example of my public keys I have hosted on GitHub: https://github.com/swalkinshaw.keys
+## Example `users`
 
-The example below adds the SSH keys of GitHub users `swalkinshaw` and `retlehs` to `~/.ssh/authorized_keys` for `web_user`. This enables `swalkinshaw` and `retlehs` to deploy.
+The example below adds the SSH keys of GitHub users `swalkinshaw` and `retlehs` to `~/.ssh/authorized_keys` for `admin_user`. This enables `swalkinshaw` and `retlehs` to run `server.yml` to provision the servers. The example also adds their keys, and the keys of of GitHub user `austinpray`, to `web_user`. This enables each of them to run `deploy.yml` to deploy sites. 
 
 ```yaml
 users:
@@ -39,30 +80,27 @@ users:
     keys:
       - https://github.com/swalkinshaw.keys
       - https://github.com/retlehs.keys
-  - name: admin
+      - https://github.com/austinpray.keys
+  - name: "{{ admin_user }}"
     groups:
       - sudo
+    keys:
+      - https://github.com/swalkinshaw.keys
+      - https://github.com/retlehs.keys
+  - name: another_user
+    groups:
+      - some_group
       - some_other_group
     keys:
       - https://github.com/swalkinshaw.keys
 ```
-The example above also demonstrates the option of creating additional users. In this case, it creates the user named `admin`, who is primarily in the `sudo` group, but also in `some_other_group`. You can give this user a password (e.g., for `sudo` operations) by adding an entry to `sudoer_passwords` (see the [Security wiki](https://github.com/roots/trellis/wiki/Security#configuration) for how to create these passwords). 
 
-If needed, you may redefine the `users` in any given `group_vars` environment file, overriding the `users` list in `group_vars/all`.
+The example above also demonstrates the option of creating `another_user` whose primary group is `some_group`, but who is also in `some_other_group`, and who has public SSH keys for `swalkinshaw`.
 
-Now that your SSH keys are added on the `web_user` account, SSH forwarding enables your server to connect to your private Git repositories without having to mess around with either auth tokens or generating private keys for the `web_user`. See https://developer.github.com/guides/using-ssh-agent-forwarding/ for more details how to make sure this is working correctly on your machine. OSX users should make note of the recommendation to import your SSH keys into Keychain by running
-`/usr/bin/ssh-add -K yourkey`
+## Cloning Remote Repo Using SSH Agent Forwarding
 
-## FAQ
+All the SSH connections discussed above apply to Trellis connecting from your local machine to your server. It is a different type of connection, however, when Trellis clones a remote private repo during deployment. In this case, your remote server is allowed to forward your local machine's SSH credentials to the remote repo to authorize the connection.
 
-**Q. How does `root` connect to the remote server (e.g., to run `server.yml` playbook)?**<br>
-A. 'root' uses public SSH key you added when initially spinning up your DO droplet.
+The Trellis `ansible.cfg` file enables this SSH agent forwarding with `ssh_args = -o ForwardAgent=yes`. You should not need auth tokens or private keys for the `web_user`. If you run into trouble cloning a remote repo during deploy, see https://developer.github.com/guides/using-ssh-agent-forwarding/ for tips and troubleshooting.
 
-**Q. How does the `web` user connect to the remote server (e.g., to run `deploy.yml` playbook)?**<br>
-A. 'web' user uses public SSH key that was added to the remote server for the `web` user.
-
-**Q. Wait, how was a public SSH key added to the remote server for the 'web' user?**<br>
-A. Any public SSH `keys` you list for `web_user` in the list of `users` will be loaded on the server for the `web` user.
-
-**Q. How does my remote server make the connection to a private repo (GitHub or other) to clone/install?**<br>
-A. The `keys` in `users` actually don't have anything to do with this because they are used to connect to your server as `web`. They are not used to connect to your private repo. Rather, you should have [SSH Forwarding](https://developer.github.com/guides/using-ssh-agent-forwarding/) set up, which allows the remote server to use your local machine's credentials to connect to the private repo. It forwards your local machine's SSH credentials through the remote server to your remote private repo.
+**OSX users.** Remember to import your SSH key password into Keychain by running `ssh-add -K`.
