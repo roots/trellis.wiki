@@ -15,3 +15,8 @@ The `skip_cache_uri` is a regex that will be used to tell Nginx to not cache pag
 The `skip_cache_cookie` is a regex that will disable the cache when a cookie match it. Useful for disabling the cache for certain users.
 
 Already cached content will continue be served if your back-end (PHP-FPM / HHVM) go down.
+
+If you have specific pages you don't want cached, feel free to add `skip_cache_uri` to `group_vars/all` or the specific environment, and add the page names:
+```yml
+skip_cache_uri: /wp-admin/|/xmlrpc.php|wp-.*.php|/feed/|index.php|sitemap(_index)?.xml|checkout|cart
+```
