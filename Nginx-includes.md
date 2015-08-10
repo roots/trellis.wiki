@@ -45,3 +45,5 @@ After the playbook runs, the above playbook structure will result in the followi
 These Nginx include files will be automatically included by the corresponding Nginx site conf.
 
 If you want to edit, add to, or delete your Nginx include files, edit them on the local machine and re-run the playbook.
+
+This feature was made possible thanks to @chriszarate in [#242](https://github.com/roots/trellis/pull/242).
