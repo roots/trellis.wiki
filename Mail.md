@@ -11,7 +11,7 @@ Some suggested services:
 * [Mailgun](http://www.mailgun.com/)
 * [Amazon SES](http://aws.amazon.com/ses/)
 
-All of these offer around 10k+ emails for free per month. Once you have SMTP credentials, configure them in `group_vars/all`.
+All of these offer around 10k+ emails for free per month. Once you have SMTP credentials, configure them in `group_vars/all/mail.yml`.
 
 * `mail_smtp_server`: hostname:port
 * `mail_hostname`: hostname for mail delivery

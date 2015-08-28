@@ -15,7 +15,7 @@ define('SITE_ID_CURRENT_SITE', 1);
 define('BLOG_ID_CURRENT_SITE', 1);
 ```
 
-You'll also need to open the environment files in the `group_vars/` directory and update the multisite settings:
+You'll also need to edit the `wordpress_sites.yml` vars file and update the multisite settings under your environment directory (`group_vars/<environment>/wordpress_sites.yml`):
 
 ```yaml
 multisite:

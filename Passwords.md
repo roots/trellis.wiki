@@ -2,9 +2,9 @@
 
 There a few places you'll want to set/change passwords:
 
-* `group_vars/<environment>` - `mysql_root_password`
-* `group_vars/<environment>` - `wordpress_sites.admin_password`
-* `group_vars/<environment>` - `wordpress_sites.env.db_password`
+* `group_vars/<environment>/main.yml` - `mysql_root_password`
+* `group_vars/<environment>/wordpress_sites.yml` - `wordpress_sites.admin_password`
+* `group_vars/<environment>/wordpress_sites.yml` - `wordpress_sites.env.db_password`
 
 For staging/production environments, it's best to randomly generate longer passwords using something like [random.org](http://www.random.org/passwords/).
 

@@ -11,7 +11,7 @@ This wiki reviews how to configure SSH users for the `server.yml` and `deploy.ym
 If you will be the only person provisioning and deploying, and your SSH public key is available at `~/.ssh/id_rsa.pub`, you will probably not need to modify the Trellis defaults for `users`.
 
 ## The `users` Dictionary
-While provisioning, `server.yml` will create the `users` defined in `group_vars/all`, assigning their `groups` and public SSH `keys`. The example below defines a single user.
+While provisioning, `server.yml` will create the `users` defined in `group_vars/all/users.yml`, assigning their `groups` and public SSH `keys`. The example below defines a single user.
 
 ```yaml
 users:
@@ -25,12 +25,12 @@ users:
 ```
 Specify the user's primary group first in the list in the list of `groups`. List `keys` for anyone who will need to make an SSH connection as that user. `server.yml` can `lookup` keys in local files or retrieve them from remote host URLs. Here's an example of my public keys I have hosted on GitHub: https://github.com/swalkinshaw.keys
 
-If needed, you may redefine the `users` in any given `group_vars` environment file, overriding the `users` list in `group_vars/all`.
+If needed, you may redefine the `users` in any given `group_vars` environment file, overriding the `users` list in `group_vars/all/users.yml`.
 
 ## `server.yml`: `root` or `admin`
 We assume that when you first create your server you've already added your SSH key to the `root` account. Digital Ocean will add this for you when you create a droplet. If you don't want to use an SSH key, you will need to add the `--ask-pass` option each time you run the `server.yml` playbook.
 
-`server.yml` will try to connect to your server as `root`. If the connection fails, `server.yml` will try to connect as the `admin_user` defined in `group_vars/all` (default `admin`). If `root` login will be disabled on your server, it is critical for the `admin_user` to be defined in your list of `users`, with `sudo` first in this user's list of groups (see the [Security wiki](https://github.com/roots/trellis/wiki/Security)). The default definition for the `admin_user` is shown below.
+`server.yml` will try to connect to your server as `root`. If the connection fails, `server.yml` will try to connect as the `admin_user` defined in `group_vars/all/users.yml` (default `admin`). If `root` login will be disabled on your server, it is critical for the `admin_user` to be defined in your list of `users`, with `sudo` first in this user's list of groups (see the [Security wiki](https://github.com/roots/trellis/wiki/Security)). The default definition for the `admin_user` is shown below.
 
 ```yaml
 users:
