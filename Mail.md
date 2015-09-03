@@ -6,7 +6,6 @@ We always suggest using an external email service rather than your own because i
 
 Some suggested services:
 
-* [Mandrill](http://mandrill.com/)
 * [Sendgrid](https://sendgrid.com/)
 * [Mailgun](http://www.mailgun.com/)
 * [Amazon SES](http://aws.amazon.com/ses/)
